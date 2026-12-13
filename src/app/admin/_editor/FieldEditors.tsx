@@ -212,7 +212,7 @@ function ListControls<T>({ i, n, list, onChange }: { i: number; n: number; list:
   );
 }
 
-function ImageField({ label, hint, value, onChange, ctx }: { label: string; hint?: string; value: ImageValue; onChange: (v: ImageValue) => void; ctx: EditorContext }) {
+export function ImageField({ label, hint, value, onChange, ctx }: { label: string; hint?: string; value: ImageValue; onChange: (v: ImageValue) => void; ctx: EditorContext }) {
   return (
     <Label text={label} hint={hint}>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start">

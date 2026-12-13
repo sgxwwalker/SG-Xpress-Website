@@ -2,13 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { IconClose, IconExternal } from "@/components/Icons";
-import type { ImageValue } from "@/lib/blocks/fields";
+import { NO_IMAGE, type ImageValue } from "@/lib/blocks/fields";
 import { BLOCKS, BLOCK_TYPES, TONES, type BlockType } from "@/lib/blocks/registry";
 import { newPage, newSection, slugify } from "@/lib/content/page-factory";
 import { BUILTIN_PAGES, isBuiltin, pagePath, RESERVED_SLUGS, SLUG, type Page, type Section } from "@/lib/content/pages-schema";
 import type { SiteContent } from "@/lib/content/schema";
 import type { LibraryImage } from "@/lib/media";
-import { Fields, inputCls, type EditorContext } from "./FieldEditors";
+import { Fields, ImageField, inputCls, type EditorContext } from "./FieldEditors";
 import { MediaPicker } from "./MediaLibrary";
 
 // /admin → Pages: every page as a list of sections, with a live preview beside it.
@@ -367,6 +367,13 @@ export function PagesPanel({ c, edit, images, setImages }: { c: SiteContent; edi
             <span className="font-semibold">Description in Google ({page.seoDescription.length}/160)</span>
             <textarea rows={2} className={`${inputCls} h-auto py-2`} maxLength={200} value={page.seoDescription} onChange={(e) => editPage((p) => { p.seoDescription = e.target.value; })} />
           </label>
+          <ImageField
+            label="Share picture"
+            hint="Shown when this page's link is shared on WhatsApp, Facebook and so on. Best size: 1200 × 630 (wide). Leave empty to use the website's standard picture."
+            value={page.shareImage ?? NO_IMAGE}
+            onChange={(img) => editPage((p) => { p.shareImage = img; })}
+            ctx={ctx}
+          />
           {!builtinPage ? (
             <button
               type="button"

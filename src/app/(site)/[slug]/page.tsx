@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PageRenderer } from "@/components/blocks/PageRenderer";
 import { isBuiltin, type Page } from "@/lib/content/pages-schema";
 import type { SiteContent } from "@/lib/content/schema";
+import { shareImageMetadata } from "@/lib/content/pages";
 import { getContent } from "@/lib/content/store";
 
 // Extra pages staff create in /admin → Pages (e.g. a promotion). Built-in pages have
@@ -18,10 +19,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = customPage(await getContent(), slug);
   if (!p) return {};
+  const title = p.seoTitle || p.name;
   return {
-    title: p.seoTitle || p.name,
+    title,
     ...(p.seoDescription ? { description: p.seoDescription } : {}),
     alternates: { canonical: `/${p.slug}` },
+    ...shareImageMetadata(p, `${title} | SG Xpress`),
   };
 }
 

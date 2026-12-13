@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { propsSchema } from "@/lib/blocks/fields";
+import { imageSchema, NO_IMAGE, propsSchema } from "@/lib/blocks/fields";
 import { BLOCKS, BLOCK_TYPES, TONES, type BlockType } from "@/lib/blocks/registry";
 
 // The editable pages: the built-in ones (always present, fixed web address) and any
@@ -50,6 +50,8 @@ export const pageSchema = z.object({
   name: z.string().trim().min(1, "Give the page a name.").max(80),
   seoTitle: z.string().trim().max(70, "Google title: keep it under 70 characters."),
   seoDescription: z.string().trim().max(200, "Google description: keep it under 200 characters."),
+  // Picture shown when the page's link is shared (WhatsApp, Facebook…). Blank = the site default.
+  shareImage: imageSchema.default({ ...NO_IMAGE }),
   published: z.boolean(),
   showInFooter: z.boolean(),
   sections: z.array(sectionSchema).max(40, "A page can have up to 40 sections."),

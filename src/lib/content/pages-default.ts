@@ -8,7 +8,7 @@ import type { Page } from "./pages-schema";
 // Staff change all of it in /admin → Pages; this is only used until they save.
 
 function builtin(id: string, name: string, seoTitle: string, seoDescription: string, list: Parameters<typeof makeSections>[1]): Page {
-  return { id, slug: id === "home" ? "" : id, name, seoTitle, seoDescription, published: true, showInFooter: false, sections: makeSections(id, list) };
+  return { id, slug: id === "home" ? "" : id, name, seoTitle, seoDescription, shareImage: { src: "", alt: "", width: 0, height: 0 }, published: true, showInFooter: false, sections: makeSections(id, list) };
 }
 
 const AIR_IMG = img("/images/air-freight.jpg", "We offer 3 times per week air shipping, 48 to 72 hours", 760, 760);

@@ -86,6 +86,8 @@ function label(path: (string | number)[]): string {
 
 type PageLike = { id: string; name: string; sections: { id: string; type: string; hidden: boolean; tone: string; anchor: string; props: unknown }[] } & Record<string, unknown>;
 
+const sharePic = (p: PageLike) => (p.shareImage as { src?: string } | undefined)?.src ?? "";
+
 /** Page edits in plain words, e.g. "Page Home › Page banner › heading: “A” → “B”". */
 function describePages(before: PageLike[], after: PageLike[]): string[] {
   const out: string[] = [];
@@ -100,6 +102,7 @@ function describePages(before: PageLike[], after: PageLike[]): string[] {
     for (const k of ["name", "slug", "seoTitle", "seoDescription", "published", "showInFooter"]) {
       if (o[k] !== p[k]) out.push(`${page} › ${words(k)}: ${show(o[k])} → ${show(p[k])}`);
     }
+    if (sharePic(o) !== sharePic(p)) out.push(`${page} › share picture: ${sharePic(p) ? "changed" : "removed"}`);
     const oldSections = new Map(o.sections.map((s) => [s.id, s]));
     for (const s of p.sections) {
       const name = BLOCKS[s.type as BlockType]?.name ?? s.type;

@@ -68,6 +68,7 @@ export function newPage(name: string, slug: string): Page {
     name,
     seoTitle: name,
     seoDescription: "",
+    shareImage: { src: "", alt: "", width: 0, height: 0 },
     published: false,
     showInFooter: false,
     sections: [newSection("hero"), newSection("text"), newSection("cta")].map((s, i) => (i === 0 ? { ...s, props: { ...s.props, heading: name } } : s)),
